@@ -13,17 +13,17 @@ function renderclASS() {
 
     if (Free) {
         const NewFreePlace = workshops.filter((pr) => {
-            
+            return pr.places > 0
         })
     }
     else if (category.value = 0) {
         const NewFreePlace = workshops.filter((pr) => {
-
+            return pr.category ==="Творчество"
         })
     }
     else if (category.value = 1) {
         const NewFreePlace = workshops.filter((pr) => {
-
+            return pr.category ====
         })
     }
 
