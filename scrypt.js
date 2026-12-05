@@ -1,6 +1,7 @@
 const mess = document.getElementById(`mess`)
 const Free = document.getElementById("FreePlace")
 const category = document.getElementById(`category`)
+const details = document.getElementById(`details`)
 const workshops = [
     { id: 1, title: "Скетчинг", category: "Творчество", places: 3, description: "Нарисуем городской пейзаж маркерами." },
     { id: 2, title: "Керамика", category: "Творчество", places: 0, description: "Сделаем небольшую чашку из глины." },
@@ -13,21 +14,30 @@ const workshops = [
 function renderclASS() {
     mess.innerHTML = ""
     const Filter = workshops.filter((product) => {
-        return product.category === category.value || category.value ===""
+        return product.category === category.value || category.value === ""
     })
-    
+
     Filter.forEach((el) => {
-        if(Free.checked){
-            if(el.places === 0){
+        if (Free.checked) {
+            if (el.places === 0) {
                 return
             }
         }
-        const li = document.createElement('li')
-        li.textContent = `Dungeon master клASS: ${el.title}, категория: ${el.category}, количество место: ${el.places}, описание: ${el.description} `
+        const li = document.createElement(`li`)
+        const button = document.createElement(`button`)
+        button.addEventListener('click', () => {
+            const found = workshops.find((p) => p.id === el.id);
+            details.textContent = `Название: ${found.title}. Описание: ${found.description}`;
+        });
+        li.textContent = `название ${el.title},категория  ${el.category},кол-во ${el.places},описание ${el.description}`
+        button.textContent ="Поподробнее"
+        li.append(button)
         mess.append(li)
     })
 
 }
 Free.addEventListener('change', renderclASS);
+
+
 category.addEventListener(`change`, renderclASS);
-renderclASS()
+renderclASS();
