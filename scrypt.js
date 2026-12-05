@@ -8,29 +8,26 @@ const workshops = [
     { id: 4, title: "3D-печать", category: "Техника", places: 0, description: "Подготовим модель и посмотрим, как её печатает принтер." },
     { id: 5, title: "Леттеринг", category: "Творчество", places: 2, description: "Сделаем открытку с надписью от руки." }
 ];
+
+
 function renderclASS() {
     mess.innerHTML = ""
-
-    if (Free) {
-        const NewFreePlace = workshops.filter((pr) => {
-            return pr.places > 0
-        })
-    }
-    else if (category.value = 0) {
-        const NewFreePlace = workshops.filter((pr) => {
-            return pr.category ==="Творчество"
-        })
-    }
-    else if (category.value = 1) {
-        const NewFreePlace = workshops.filter((pr) => {
-            return pr.category ====
-        })
-    }
-
-    workshops.forEach((el) => {
+    const Filter = workshops.filter((product) => {
+        return product.category === category.value || category.value ===""
+    })
+    
+    Filter.forEach((el) => {
+        if(Free.checked){
+            if(el.places === 0){
+                return
+            }
+        }
         const li = document.createElement('li')
-        li.textContent = `мастер клASS: ${el.title}, категория: ${el.category}, количество место: ${el.places}, описание: ${el.description} `
+        li.textContent = `Dungeon master клASS: ${el.title}, категория: ${el.category}, количество место: ${el.places}, описание: ${el.description} `
         mess.append(li)
     })
+
 }
+Free.addEventListener('change', renderclASS);
+category.addEventListener(`change`, renderclASS);
 renderclASS()
