@@ -2,6 +2,9 @@ const mess = document.getElementById(`mess`)
 const Free = document.getElementById("FreePlace")
 const category = document.getElementById(`category`)
 const details = document.getElementById(`details`)
+const nameEl = document.getElementById(`name`)
+const ShowName = document.getElementById(`ShowName`)
+let Filter = []
 const workshops = [
     { id: 1, title: "Скетчинг", category: "Творчество", places: 3, description: "Нарисуем городской пейзаж маркерами." },
     { id: 2, title: "Керамика", category: "Творчество", places: 0, description: "Сделаем небольшую чашку из глины." },
@@ -13,9 +16,10 @@ const workshops = [
 
 function renderclASS() {
     mess.innerHTML = ""
-    const Filter = workshops.filter((product) => {
+    Filter = workshops.filter((product) => {
         return product.category === category.value || category.value === ""
     })
+
 
     Filter.forEach((el) => {
         if (Free.checked) {
@@ -26,18 +30,32 @@ function renderclASS() {
         const li = document.createElement(`li`)
         const button = document.createElement(`button`)
         button.addEventListener('click', () => {
-            const found = workshops.find((p) => p.id === el.id);
+            const found = workshops.find((p) => {
+                return p.id === el.id
+            });
             details.textContent = `Название: ${found.title}. Описание: ${found.description}`;
         });
+
         li.textContent = `название ${el.title},категория  ${el.category},кол-во ${el.places},описание ${el.description}`
-        button.textContent ="Поподробнее"
+        button.textContent = "Поподробнее"
         li.append(button)
         mess.append(li)
     })
 
 }
+function SN() {
+    ShowName.textContent = ""
+    if (Filter.length === 0) {
+        ShowName.textContent = "ничего нету"
+        return
+    }
+    const DM = document.createElement('li');
+    const titles = Filter.map((sc) => sc.title);
+    DM.textContent = titles.join(', ');
+    ShowName.append(DM);
+}
 Free.addEventListener('change', renderclASS);
-
-
+nameEl.addEventListener(`click`, SN);
 category.addEventListener(`change`, renderclASS);
+SN();
 renderclASS();
