@@ -4,6 +4,7 @@ const category = document.getElementById(`category`)
 const details = document.getElementById(`details`)
 const nameEl = document.getElementById(`name`)
 const ShowName = document.getElementById(`ShowName`)
+const search = document.getElementById(`search`)
 let Filter = []
 const workshops = [
     { id: 1, title: "Скетчинг", category: "Творчество", places: 3, description: "Нарисуем городской пейзаж маркерами." },
@@ -57,5 +58,6 @@ function SN() {
 Free.addEventListener('change', renderclASS);
 nameEl.addEventListener(`click`, SN);
 category.addEventListener(`change`, renderclASS);
+search.addEventListener(`change`, renderclASS);
 SN();
 renderclASS();
