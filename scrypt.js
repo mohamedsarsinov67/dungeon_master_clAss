@@ -18,8 +18,11 @@ const workshops = [
 function renderclASS() {
     mess.innerHTML = ""
     Filter = workshops.filter((product) => {
-        return product.category === category.value || category.value === ""
-    })
+        const byCategory = product.category === category.value || category.value === "";
+        const bySearch = product.title.toLowerCase().includes(search.value.toLowerCase());
+        const byFree = !Free.checked || product.places > 0;
+        return byCategory && bySearch && byFree;
+    });
 
 
     Filter.forEach((el) => {
@@ -58,6 +61,7 @@ function SN() {
 Free.addEventListener('change', renderclASS);
 nameEl.addEventListener(`click`, SN);
 category.addEventListener(`change`, renderclASS);
-search.addEventListener(`change`, renderclASS);
-SN();
+search.addEventListener(`input`, renderclASS);
+
 renderclASS();
+SN();
